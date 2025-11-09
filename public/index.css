@@ -1,0 +1,510 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0;
+}
+
+/* Use Be Vietnam Pro for headings and important text */
+h1, h2, h3, h4, h5, h6, 
+.font-heading {
+  font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+  letter-spacing: 0;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+}
+
+.scrollbar-track-gray-100::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.hover\:scrollbar-thumb-gray-400:hover::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+}
+
+:root {
+    --primary-color-dark: #722F37;
+    --primary-color-light: #8E414D;
+    --primary-gradient: linear-gradient(135deg, var(--primary-color-light), var(--primary-color-dark));
+    --dark-color: #2c2c2c;
+    --light-gray-color: #f4f6f9;
+    --white-color: #ffffff;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    height: 100%;
+    overflow: auto; /* Cho phép cuộn */
+}
+
+body {
+    font-family: 'Inter', 'Lato', sans-serif;
+    background-color: var(--white-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    letter-spacing: 0;
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+h1, h2, h3 {
+     font-family: 'Roboto', sans-serif;
+     font-weight: 700;
+}
+
+.container {
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header --- */
+.site-header {
+    background-color: var(--white-color);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo img { max-width: 200px; height: auto; display: block; } /* Tăng kích thước logo */
+
+.auth-buttons .btn {
+    text-decoration: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    padding: 14px 32px; /* Tăng padding */
+    border-radius: 10px;
+    margin-left: 15px;
+    font-size: 1.05em; /* Tăng font-size */
+    letter-spacing: 0;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn--primary { background-image: var(--primary-gradient); color: var(--white-color); border: none;}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.btn--secondary { background-color: transparent; color: var(--primary-color-dark); border: 2px solid var(--primary-color-dark); }
+.btn--secondary:hover { background-color: var(--primary-color-dark); color: var(--white-color); }
+
+/* --- Hero Section --- */
+.hero-section {
+    padding: 2vh 20px;
+    background-color: var(--light-gray-color);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 20vh;
+}
+
+.hero-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    width: 100%;
+    gap: 40px;
+}
+
+.hero-left {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hero-section h1 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--primary-color-dark);
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0 0 15px 0;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    letter-spacing: 0;
+}
+
+.h1-subtitle {
+    display: block;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.hero-btn {
+    padding: 14px 35px !important;
+    font-size: 1.15em !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(114, 47, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(114, 47, 55, 0.4);
+}
+
+.hero-slogan {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5em;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--primary-color-dark);
+    line-height: 1.3;
+    letter-spacing: 0;
+    position: relative;
+    text-align: right;
+    margin: 0;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, rgba(114, 47, 55, 0.05), rgba(142, 65, 77, 0.08));
+    border-left: 5px solid var(--primary-color-dark);
+    border-radius: 0 15px 15px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.hero-slogan::before {
+    content: '"';
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    font-size: 3em;
+    color: var(--primary-color-light);
+    font-weight: 700;
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+.hero-slogan::after {
+    content: '"';
+    position: absolute;
+    bottom: -15px;
+    right: 8px;
+    font-size: 3em;
+    color: var(--primary-color-light);
+    font-weight: 700;
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+/* --- Team Section --- */
+.team-section {
+    background-image: var(--primary-gradient);
+    color: var(--white-color);
+    padding: 40px 0 30px 0;
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+}
+
+.team-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Tăng chiều cao */
+    background-color: var(--light-gray-color);
+    border-bottom-left-radius: 50% 25px; /* Điều chỉnh bo tròn */
+    border-bottom-right-radius: 50% 25px;
+}
+
+.team-section-header { text-align: center; margin-bottom: 20px; }
+.section-title { font-family: 'Roboto', sans-serif; font-size: 1.8em; font-weight: 900; letter-spacing: 0; }
+.section-subtitle { font-size: 0.95em; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 10px auto 0 auto; }
+
+.slider-container {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.slider-track {
+    display: flex;
+    align-items: flex-end;
+    width: calc(400px * 10); /* Cập nhật chiều rộng */
+    animation: scroll 45s linear infinite;
+}
+
+.slider-container:hover .slider-track { animation-play-state: paused; }
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-400px * 5)); } /* Cập nhật animation */
+}
+
+.team-member {
+    width: 280px;
+    flex-shrink: 0;
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+}
+
+.team-member__image {
+    max-height: 220px;
+    width: auto;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+    transition: all var(--transition-speed) ease;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.3));
+    border-radius: 10px;
+}
+
+.team-member:hover .team-member__image {
+    transform: translateY(-5px) scale(1.02);
+    filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.4));
+}
+
+.team-member__info {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    background: linear-gradient(to top, rgba(114, 47, 55, 0.95), rgba(114, 47, 55, 0.85));
+    color: white;
+    padding: 20px 15px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease-in-out;
+    border-radius: 10px;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.team-member:hover .team-member__info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.team-member__name {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.4em;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0;
+}
+
+.team-member__title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 8px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85em;
+}
+
+
+/******************************************/
+/* ===== CSS TỐI ƯU CHO DI ĐỘNG ===== */
+/******************************************/
+@media (max-width: 768px) {
+    
+    /* Cho phép cuộn trang trên di động */
+    html, body {
+        height: auto;
+        overflow: auto;
+    }
+
+    body {
+        display: block; /* Hủy layout flex của body */
+    }
+    
+    main {
+         display: block; /* Hủy layout flex của main */
+    }
+
+    /* Sắp xếp lại Header */
+    .site-header {
+        padding: 15px 0;
+    }
+    .site-header .container {
+        flex-direction: column; /* Xếp chồng logo và nút */
+        gap: 15px;
+    }
+    .auth-buttons {
+        display: flex;
+        width: 100%;
+    }
+    .auth-buttons .btn {
+        flex-grow: 1; /* Cho 2 nút có chiều rộng bằng nhau */
+        text-align: center;
+        margin: 0 5px;
+    }
+
+    /* Hero Section - Mobile */
+    .hero-content-wrapper {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .hero-left {
+        text-align: center;
+    }
+    
+    .hero-right {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5em;
+        line-height: 1.3;
+    }
+    
+    .hero-btn {
+        padding: 15px 35px !important;
+        font-size: 1.1em !important;
+    }
+    
+    .hero-slogan {
+        font-size: 1.8em;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .section-title {
+        font-size: 2em;
+    }
+
+    /* Chuyển slider thành khu vực cuộn ngang */
+    .slider-container {
+        overflow-x: auto; /* Cho phép cuộn ngang */
+        -webkit-mask-image: none; /* Tắt hiệu ứng mờ 2 bên */
+        mask-image: none;
+        -webkit-overflow-scrolling: touch; /* Giúp cuộn mượt hơn trên iOS */
+        scrollbar-width: none; /* Ẩn thanh cuộn trên Firefox */
+    }
+    /* Ẩn thanh cuộn trên Chrome, Safari */
+    .slider-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .slider-track {
+        animation: none; /* Tắt animation tự chạy */
+        width: max-content; /* Chiều rộng bằng tổng các item con */
+        padding: 0 10px; /* Thêm chút đệm ở 2 đầu */
+    }
+    
+    .team-member {
+        width: 300px; /* Tăng kích thước */
+        padding: 0 15px;
+    }
+    .team-member__image {
+        max-height: 234px; /* Tăng 30% từ 180px */
+    }
+}
+
+/* Navigation Dropdown Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Modal Scale - Apply to all modals for 70% size */
+.modal-content-70 {
+  transform: scale(0.7);
+  transform-origin: center;
+}
+
+/* Ensure modal backgrounds and layers are synchronized */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.modal-wrapper {
+  position: relative;
+  z-index: 1001;
+}
